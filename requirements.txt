@@ -1,0 +1,13 @@
+# Direct dependencies, pinned to the versions actually installed and exercised
+# in this project's virtual environment (Python 3.13.14, Windows 11).
+# The full resolved set is in requirements-lock.txt.
+
+pandas==3.1.1
+numpy==2.5.4
+openpyxl==3.1.5
+plotly==7.1.0
+dash==4.5.0
+matplotlib==3.11.2
+seaborn==0.13.2
+pytest==9.2.0
+jupyter==1.1.1

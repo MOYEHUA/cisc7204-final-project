@@ -1,75 +1,48 @@
-Hotel Booking Cancellations, Room Rates and Customer Spending: An Exploratory Analysis
-Course: CISC7204 - Data Science and Data Visualization
-Institution: University of Macau (Academic year 2026-2027, Semester 1)
-Class & Team: Class K - Team 03 (Pair 12 + Pair 6 + Pair 10)
+# Hotel datasets and attribution
 
-📌 Project Overview
-This repository contains the complete final project archive for CISC7204 Class K, Team 03. The project conducts an exploratory data analysis on a dataset of 119,390 hotel bookings and 83,590 customer profiles from two Portuguese hotels.
+## Booking records
 
-We investigate four main research questions (RQs):
+`hotel_bookings.csv` contains 119,390 bookings and 32 columns from two Portuguese hotels.
+Arrivals span 1 July 2015 to 31 August 2017. The local combined CSV is distributed through
+[Jesse Mostipak's Kaggle dataset](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand).
+The original hotel datasets are described in the authors' open-access data article.
 
-RQ1: How does cancellation proportion vary by booking lead time and hotel?
+Antonio, N., de Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets.
+*Data in Brief, 22*, 41–49. https://doi.org/10.1016/j.dib.2018.11.126
 
-RQ2: How do month and stay length relate to Average Daily Rate (ADR), including comparisons within the same conditions?
+The original article and attached data are published under CC BY 4.0. Original publication:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/
 
-RQ3: How do once-stayed and repeat-stayed profiles differ in spending per completed booking and spending composition?
+## Customer profiles
 
-RQ4: Do common channels show similar lead-time rankings in booking records and customer histories?
+`HotelCustomersDataset.xlsx` contains 83,590 customer profiles and 31 original columns.
+The loader excludes NameHash and DocIDHash, retaining 29 columns for preparation. No profile
+identifier values are shown in the notebook or summary tables. The original unmodified workbook
+is retained for reproducibility. The publisher describes three years of customer history in a
+Lisbon hotel. This is a profile-level historical summary.
 
-📂 Data Sources
-The project utilizes two primary datasets (original files are retained in the data/ folder):
+Antonio, N., de Almeida, A., & Nunes, L. (2020). A hotel's customers personal, behavioral,
+demographic, and geographic dataset from Lisbon, Portugal (2015–2018).
+*Data in Brief, 33*, 106583. https://doi.org/10.1016/j.dib.2020.106583
 
-Main Booking Data (hotel_bookings.csv): 119,390 rows, 32 columns. Source: Antonio et al. (2019), Kaggle Hotel Booking Demand.
+Original dataset, version 1, licensed CC BY 4.0:
+https://data.mendeley.com/datasets/j83f5fsh6c/1
 
-Supplementary Customer Data (HotelCustomersDataset.xlsx): 83,590 profiles, 31 original columns. Source: Antonio et al. (2020), Kaggle A hotel's customers dataset.
+Kaggle distribution: https://www.kaggle.com/datasets/nantonio/a-hotels-customers-dataset
 
-Note: The analysis excludes identifier columns and publishes aggregate results to ensure data privacy.
+## Integrity and reuse
 
-✨ Key Deliverables & Features
-Jupyter Notebook (*.ipynb): Contains the complete data preparation, eligibility filtering, metric calculations, and visualization generation.
+Both bundled files are byte-for-byte copies of the locally downloaded inputs. No changes to
+their contents were made for this repository. Derived fields, exclusions and aggregation are
+documented separately in the code and analysis outputs. Preserve source attribution and the
+applicable CC BY 4.0 terms when redistributing the datasets:
+https://creativecommons.org/licenses/by/4.0/
 
-Local Dash Application: A five-tab interactive dashboard built with Dash/Plotly for visualizing the metrics.
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| hotel_bookings.csv | 16855599 | 7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06 |
+| HotelCustomersDataset.xlsx | 17443470 | b57f10906842e359396fa64466e3e5118435cb66c4e56d28dd8f07af3d51c8c2 |
 
-Automated Tests: A suite of 140 tests to ensure numerical consistency and data pipeline integrity.
-
-Visualizations (Figures 1-8): Static charts generated with Matplotlib and Seaborn, accompanied by detailed markdown explanations evaluating their truthfulness, functionality, aesthetics, and insights (following Alberto Cairo's guidelines).
-
-Aggregated CSVs: Cleaned and grouped data tables stored in the tables/ directory for reproducibility.
-
-🛠️ Installation & Reproduction Manual
-Follow these steps to test-run the project locally:
-
-1. Environment Setup
-Clone this repository to your local machine:
-
-git clone https://github.com/MOYEHUA/cisc7204-final-project.git
-cd cisc7204-final-project
-2. Install Dependencies
-Install the required Python packages. (Ensure you have Python 3.8+ installed):
-(If requirements.txt is missing, run: pip install pandas numpy matplotlib seaborn dash plotly openpyxl jupyter)
-
-3. Running the Jupyter Notebook
-Launch Jupyter Notebook to view the data analysis and figures:
-jupyter notebook
-Open the main .ipynb file and run the cells sequentially. The notebook will generate the figures and output CSVs.
-
-4. Running the Dash Application (Optional)
-To launch the interactive 5-tab dashboard locally:
-python app.py
-Open your web browser and navigate to http://127.0.0.1:8050/.
-
-👥 Individual Contributions
-XIE Mingzhou: Development and integration.
-
-MO Yehua: Analytical definitions and interpretation.
-
-LYU Cheng: Quality review and consistency.
-
-CHEN Xiaotong: Narrative integration and presentation.
-
-ZOU Zixi: Decision and document records.
-
-LI Yuqiao: Progress tracking and communication requirements.
-
-📄 License & Attribution
-The datasets are used under CC BY 4.0. Please refer to the original publications (Antonio et al., 2019; Antonio et al., 2020) for dataset attribution.
+If a new download differs from these hashes, investigate its version and schema before using
+the supplied numerical comparisons. Both sources are analysed separately. No common customer
+key or common hotel identity has been verified.
